@@ -62,18 +62,30 @@ npm view dsh-threejs-campus version
 
 ## 4. 托管市场索引
 
-索引与图标放在仓库里即可（`raw.githubusercontent.com` 是 https，满足格式 1 的同源要求）：
+`raw.githubusercontent.com` 在国内经常不可达，主入口改用 jsDelivr 镜像：
 
 ```
-https://raw.githubusercontent.com/8BLUESKY8/dsh-threejs-campus/main/market/index.json
+https://cdn.jsdelivr.net/gh/8BLUESKY8/dsh-threejs-campus@main/market/index.json
 ```
+
+（备选：`https://raw.githubusercontent.com/8BLUESKY8/dsh-threejs-campus/main/market/index.json`）
+
+jsDelivr 对分支引用有缓存（约 12 小时）。改了索引想立刻生效，把 `@main` 换成
+`@<commit>` 的固定地址即可；或改用 GitHub Pages（仓库 Settings → Pages）。
 
 让用户加索引：
 
 - 图形界面：Settings → Plugins → 市场索引，粘贴上面的 URL
 - 或让 agent 用 `plugin_market` 检索
 
-索引里登记的是 **npm source**（格式 1 不允许同一版本号出现两次，所以不并发登记 git）。
+索引里登记的是 `git` 源（固定 commit），因为 npm 发布要求账号开启 2FA。
+若之后完成了第 5.1 节的 2FA 与 npm 发布，把索引切回 npm 源：
+
+```bash
+node scripts/build-market-index.mjs        # 默认 --source=npm
+node scripts/build-market-index.mjs --check
+git add -A && git commit -m "chore: index uses npm source" && git push
+```
 
 ## 5. 可选：争取进官方 Discover
 

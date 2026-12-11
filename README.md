@@ -28,6 +28,18 @@ dsh plugin --profile <profile> add link:<本目录绝对路径>
 
 装好后新开会话，技能目录里会出现 `threejs-campus`。
 
+## 市场索引
+
+把这个地址加到 Settings → Plugins 的市场索引里，就能在 Discover 中搜到并一键安装：
+
+```
+https://cdn.jsdelivr.net/gh/8BLUESKY8/dsh-threejs-campus@main/market/index.json
+```
+
+`raw.githubusercontent.com` 在国内经常不可达，所以主入口用 jsDelivr 镜像。
+索引里登记的是 git 源（固定 commit），因此**不依赖 npm 发布**也能安装；
+若之后发布到 npm，可把索引切回 npm 源（见 `docs/PUBLISH.md`）。
+
 ## 用法
 
 直接说：
