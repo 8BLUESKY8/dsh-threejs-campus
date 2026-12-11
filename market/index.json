@@ -48,12 +48,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1797005987,
+          "version": "0.1.1",
+          "publishTimestamp": 1797006392,
           "source": {
             "type": "git",
             "url": "https://github.com/8BLUESKY8/dsh-threejs-campus.git",
-            "commit": "739accd96efb6efa8644c8c78cc3ad292815e12a"
+            "commit": "c53d004bf6a47274395760e3263e7892502813f8"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.3.0-0"
