@@ -1,0 +1,18 @@
+# ============================================================================
+# dsh-threejs-campus —— bundle patch
+# ============================================================================
+# 只插入一行：skill 子路径插件。它在启动时向 skill 注册表注册一个 provider，
+# 把 skills/threejs-campus/ 作为内置技能（rank 600）提供给所有会话。
+#
+# 安装：
+#   dsh plugin --profile <profile> add dsh-threejs-campus
+# 本地开发：
+#   dsh plugin --profile <profile> add link:<本目录绝对路径>
+#
+# 用户在自己的 skills 目录放同名 threejs-campus 时，rank 更低的用户技能优先，
+# 本插件不会覆盖用户的本地版本。
+# ============================================================================
+
+- insert:
+    - id: dsh-threejs-campus-skill
+      name: 'dsh-threejs-campus/skill'

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-threejs-campus",
+  "version": "0.1.0",
+  "description": "用一张数据表生成可交互的 Three.js 校园 3D 模型：单文件 HTML，点击建筑看信息、拖滑杆拆楼层、图层开关、时钟调光照。附带取卫星图、校核布局、检查结构的三个脚本。",
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    "./skill": "./skill/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "skill/",
+    "skills/",
+    "locale/",
+    "docs/",
+    "scripts/",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-0 <0.3.0-0"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "threejs",
+    "three.js",
+    "3d",
+    "campus",
+    "digital-twin",
+    "校园",
+    "数字孪生"
+  ],
+  "license": "MIT",
+  "author": "8BLUESKY8",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/8BLUESKY8/dsh-threejs-campus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/8BLUESKY8/dsh-threejs-campus/issues"
+  },
+  "homepage": "https://github.com/8BLUESKY8/dsh-threejs-campus#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Three.js campus builder",
+    "description": "Build an interactive Three.js 3D campus model from a building data table: single-file HTML with click-to-inspect, floor explode, layer toggles, and time-of-day lighting. Ships satellite-image, layout-check, and structure-check scripts.",
+    "detail": "docs/DETAIL.md"
+  }
+}

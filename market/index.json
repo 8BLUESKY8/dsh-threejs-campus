@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "title": {
+    "en": "dsh-threejs-campus index",
+    "zh": "dsh-threejs-campus 插件源"
+  },
+  "description": {
+    "en": "Personal index for the Three.js campus builder plugin.",
+    "zh": "Three.js 校园 3D 建模插件的个人索引。"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "en": "Tools",
+          "zh": "工具与能力"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-threejs-campus",
+      "title": {
+        "en": "Three.js campus builder",
+        "zh": "Three.js 校园 3D 建模"
+      },
+      "description": {
+        "en": "Build an interactive Three.js 3D campus model from a building data table: single-file HTML with click-to-inspect, floor explode, layer toggles and time-of-day lighting, plus satellite-image, layout-check and structure-check scripts.",
+        "zh": "用一张数据表生成可交互的 Three.js 校园 3D 模型：单文件 HTML，点击建筑看信息、拖滑杆拆楼层、图层开关、时钟调光照。附带取卫星图、校核布局、检查结构的三个脚本。"
+      },
+      "icon": "./icon.svg",
+      "author": "8BLUESKY8",
+      "homepage": "https://github.com/8BLUESKY8/dsh-threejs-campus#readme",
+      "repository": {
+        "url": "https://github.com/8BLUESKY8/dsh-threejs-campus"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "threejs",
+          "3d",
+          "campus",
+          "digital-twin"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797004101,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
