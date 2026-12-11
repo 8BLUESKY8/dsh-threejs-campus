@@ -65,13 +65,14 @@ npm view dsh-threejs-campus version
 `raw.githubusercontent.com` 在国内经常不可达，主入口改用 jsDelivr 镜像：
 
 ```
-https://cdn.jsdelivr.net/gh/8BLUESKY8/dsh-threejs-campus@main/market/index.json
+https://cdn.jsdelivr.net/gh/8BLUESKY8/dsh-threejs-campus@v0.1.1/market/index.json
 ```
 
 （备选：`https://raw.githubusercontent.com/8BLUESKY8/dsh-threejs-campus/main/market/index.json`）
 
-jsDelivr 对分支引用有缓存（约 12 小时）。改了索引想立刻生效，把 `@main` 换成
-`@<commit>` 的固定地址即可；或改用 GitHub Pages（仓库 Settings → Pages）。
+地址固定到 tag（`@v0.1.1`），是**不可变**引用：没有 CDN 缓存问题，也不会出现
+索引内容与版本号不一致。发新版时打新 tag，再把这里的地址换成新的 tag 即可
+（也可以改用 GitHub Pages：仓库 Settings → Pages）。
 
 让用户加索引：
 

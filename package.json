@@ -1,6 +1,6 @@
 {
   "name": "dsh-threejs-campus",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "用一张数据表生成可交互的 Three.js 校园 3D 模型：单文件 HTML，点击建筑看信息、拖滑杆拆楼层、图层开关、时钟调光照。附带取卫星图、校核布局、检查结构的三个脚本。",
   "type": "module",
   "icon": "./icon.svg",
