@@ -80,6 +80,31 @@ https://raw.githubusercontent.com/8BLUESKY8/dsh-threejs-campus/main/market/index
 向 `awesome-dsh-plugin`（社区索引，官方 Discover 读它）提 PR 或按站点说明提交。
 收录由对方决定、时间不受控，**不作为验收项**。
 
+## 5.1 npm 发布被 2FA 拦截时
+
+npm 现在要求发布者开启两步验证，未开启会报：
+
+```
+E403  Two-factor authentication or granular access token with bypass 2fa enabled is required
+```
+
+两条路：
+
+1. **开 2FA**（推荐，长期）：npmjs.com → Account → Two-Factor Authentication → 用验证器 App 开启。
+   之后 `npm publish` 会问一次性验证码。开完把索引切回 npm 源：
+   ```bash
+   node scripts/build-market-index.mjs            # 默认 --source=npm
+   ```
+2. **改走 git 源**（不改账号，立刻可用）：索引固定当前 commit，安装时直接从仓库拉。
+   ```bash
+   node scripts/build-market-index.mjs --source=git
+   node scripts/build-market-index.mjs --check
+   git add -A && git commit -m "chore: market index uses git source" && git push
+   ```
+   注意：**每次发新版都要用新 commit 重新生成并推送**，否则索引还指旧版本。
+
+格式 1 不允许同一版本号登记两种 source，所以只能二选一。
+
 ## 6. 发布后验证（在干净环境做）
 
 ```bash

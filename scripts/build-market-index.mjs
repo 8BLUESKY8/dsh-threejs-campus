@@ -14,6 +14,7 @@
  * 这里只实现生成需要的子集，故意不引入运行时依赖。
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -138,6 +139,62 @@ const githubUser = process.env.GITHUB_USER ?? '8BLUESKY8';
 const repoUrl = `https://github.com/${githubUser}/dsh-threejs-campus`;
 const publishTimestamp = Math.floor(Date.now() / 1000);
 
+/**
+ * 源的两种写法：
+ *   npm —— 已发布到 registry，安装走 name@version
+ *   git —— 未发布或用不了 npm 时，安装走仓库 + 固定 commit
+ * 格式 1 不允许同一版本号登记两次，所以二选一，用 --source 切换。
+ */
+const sourceArg = process.argv.find(a => a.startsWith('--source='))?.split('=')[1] ?? 'npm';
+if (!['npm', 'git'].includes(sourceArg)) {
+  console.log(`FAIL  --source 只能是 npm 或 git，收到 ${sourceArg}`);
+  process.exit(1);
+}
+
+/**
+ * 直接读 .git 拿 HEAD commit，不启动 git 子进程。
+ * 这样在限制子进程管道的沙箱里也能工作。
+ */
+function readHeadCommit() {
+  const gitDir = join(root, '.git');
+  let head = '';
+  try {
+    head = readFileSync(join(gitDir, 'HEAD'), 'utf8').trim();
+  } catch {
+    return '';
+  }
+  if (!head.startsWith('ref:')) return head; // detached HEAD 里直接就是 sha
+  const ref = head.slice(4).trim();
+  try {
+    return readFileSync(join(gitDir, ref), 'utf8').trim();
+  } catch {
+    // 引用可能被 pack 进 packed-refs
+  }
+  try {
+    for (const line of readFileSync(join(gitDir, 'packed-refs'), 'utf8').split('\n')) {
+      const [sha, name] = line.trim().split(' ');
+      if (name === ref && sha) return sha;
+    }
+  } catch {
+    // 没有 packed-refs
+  }
+  return '';
+}
+
+let versionSource = { type: 'npm' };
+if (sourceArg === 'git') {
+  const explicit = process.argv.find(a => a.startsWith('--commit='))?.split('=')[1];
+  const commit = explicit || readHeadCommit();
+  if (!COMMIT.test(commit)) {
+    console.log('FAIL  取不到当前 commit：先 git commit，或用 --commit=<sha> 显式指定');
+    process.exit(1);
+  }
+  versionSource = { type: 'git', url: `${repoUrl}.git`, commit };
+  console.log(`source = git @ ${commit.slice(0, 7)}`);
+} else {
+  console.log('source = npm');
+}
+
 const doc = {
   format: 1,
   title: { en: 'dsh-threejs-campus index', zh: 'dsh-threejs-campus 插件源' },
@@ -172,9 +229,9 @@ const doc = {
         {
           version: pkg.version,
           publishTimestamp,
-          // 索引里登记 npm；GitHub 安装方式写在 README 与详情页。
-          // 格式 1 不允许同一版本号出现两次，所以不并发登记 git source。
-          source: { type: 'npm' },
+          // npm 与 git 二选一：npm 需已发布且账号允许发布；
+          // git 固定当前 commit，不依赖 registry。
+          source: versionSource,
           engines: { dsh: pkg.engines.dsh },
         },
       ],
