@@ -2,6 +2,20 @@
 
 本项目的版本记录。格式参考 Keep a Changelog，版本号遵循 SemVer。
 
+## [0.1.2] - 2026-12-15
+
+### 新增 / 适配
+
+- 适配 DSH 0.3.x：`engines.dsh` 放宽为 `>=0.2.0-0 <0.4.0-0`，修复 0.3.0-rc.2 上的 `incompatible-version` 拒绝
+- 为子路径插件行补充展示元数据：导出 `./skill/locale/*.json` 与 `./skill/icon`
+  （DSH 自 0.2.0-rc.2 起对子路径插件只读 `<subpath>/locale` 与 `<subpath>/icon`，
+  此前插件行退回到通用图标与模块名）
+
+### 说明
+
+- 技能服务契约（`ctx.skills.registerProvider`、`SkillProvider.list/get`、`SkillResourceBase`）
+  在 0.3.0 未变，`skill/index.js` 无需改动
+
 ## [0.1.1] - 2026-12-12
 
 ### 变更

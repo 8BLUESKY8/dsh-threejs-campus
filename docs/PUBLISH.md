@@ -65,12 +65,12 @@ npm view dsh-threejs-campus version
 `raw.githubusercontent.com` 在国内经常不可达，主入口改用 jsDelivr 镜像：
 
 ```
-https://cdn.jsdelivr.net/gh/8BLUESKY8/dsh-threejs-campus@v0.1.1/market/index.json
+https://cdn.jsdelivr.net/gh/8BLUESKY8/dsh-threejs-campus@v0.1.2/market/index.json
 ```
 
 （备选：`https://raw.githubusercontent.com/8BLUESKY8/dsh-threejs-campus/main/market/index.json`）
 
-地址固定到 tag（`@v0.1.1`），是**不可变**引用：没有 CDN 缓存问题，也不会出现
+地址固定到 tag（`@v0.1.2`），是**不可变**引用：没有 CDN 缓存问题，也不会出现
 索引内容与版本号不一致。发新版时打新 tag，再把这里的地址换成新的 tag 即可
 （也可以改用 GitHub Pages：仓库 Settings → Pages）。
 
@@ -138,7 +138,7 @@ dsh plugin --profile web add github:8BLUESKY8/dsh-threejs-campus
 
 ## 7. 版本规则
 
-- 改技能内容（文档、模板、脚本）→ patch 位 +1（0.1.1）
+- 改技能内容（文档、模板、脚本）→ patch 位 +1（0.1.2）
 - 改注册方式、包结构 → minor（0.2.0）
 - 破坏兼容（如改名）→ major
 - 每次发版同步更新 `CHANGELOG.md`，并重新生成索引（`publishTimestamp` 会更新）
